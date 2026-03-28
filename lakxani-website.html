@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakxani Graphix | Graphic Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  color:#3e2c23;
+  overflow-x:hidden;
+  background: linear-gradient(135deg, #fff8f0, #f4e8dc, #ecd8c1);
+  background-size: 600% 600%;
+  animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+a{text-decoration:none;color:inherit;}
+
+/* Floating Abstract Shapes */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  filter: blur(50px);
+  animation: float 15s linear infinite;
+  z-index:-1;
+}
+.shape1 {width: 250px; height:250px; background: #b08c5a; top:5%; left:10%;}
+.shape2 {width: 300px; height:300px; background: #d9c3a3; top:60%; left:5%;}
+.shape3 {width: 150px; height:150px; background: #c19a6b; top:40%; left:75%;}
+.shape4 {width: 200px; height:200px; background: #b08c5a; top:20%; left:80%;}
+
+@keyframes float {
+  0% {transform: translateY(0px);}
+  50% {transform: translateY(50px);}
+  100% {transform: translateY(0px);}
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 50px;
+  border-bottom:1px solid rgba(62,44,35,0.2);
+  position:sticky;
+  top:0;
+  background:rgba(255,248,240,0.9);
+  backdrop-filter: blur(8px);
+  z-index:1000;
+}
+nav h2{
+  margin:0;
+  color:#8b5e3c;
+  font-weight:600;
+}
+nav a{
+  margin-left:20px;
+  color:#3e2c23;
+  font-weight:500;
+  transition:0.3s;
+}
+nav a:hover{
+  color:#b08c5a;
+}
+
+/* ===== HERO ===== */
+.hero{
+  padding:120px 50px;
+  text-align:center;
+}
+.hero h1{
+  font-size:56px;
+  margin-bottom:15px;
+  background:linear-gradient(90deg,#8b5e3c,#c19a6b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero h2{
+  font-size:36px;
+  margin-bottom:20px;
+  color:#3e2c23;
+}
+.hero p{
+  font-size:20px;
+  margin-bottom:30px;
+  color:#5a432e;
+}
+.btn{
+  display:inline-block;
+  padding:15px 30px;
+  border-radius:30px;
+  background:#8b5e3c;
+  color:white;
+  font-weight:600;
+  transition:0.3s;
+}
+.btn:hover{
+  background:#c19a6b;
+  color:white;
+  transform:translateY(-3px);
+}
+
+/* ===== SERVICES ===== */
+.services{
+  padding:100px 50px;
+  text-align:center;
+}
+.services .title{
+  font-size:40px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#8b5e3c,#c19a6b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.services .subtitle{
+  color:#5a432e;
+  margin-bottom:60px;
+  font-size:18px;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:40px;
+  justify-items:center;
+}
+.service-box{
+  background:linear-gradient(145deg,#fff8f0,#f4e8dc);
+  padding:35px 25px;
+  border-radius:20px;
+  border:1px solid rgba(62,44,35,0.1);
+  transition:0.5s;
+  cursor:pointer;
+  position:relative;
+  width:100%;
+  max-width:300px;
+  box-shadow:0 5px 15px rgba(62,44,35,0.2);
+}
+.service-box:hover{
+  transform:translateY(-12px) scale(1.03);
+  box-shadow:0 20px 50px rgba(139,94,60,0.3);
+}
+.service-box::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,#8b5e3c,#c19a6b,transparent);
+  opacity:0;
+  top:-50%;
+  left:-50%;
+  transition:0.5s;
+  border-radius:50%;
+}
+.service-box:hover::before{
+  opacity:0.15;
+}
+.service-icon{
+  font-size:30px;
+  margin-bottom:15px;
+  background:linear-gradient(90deg,#8b5e3c,#c19a6b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.service-box h3{
+  margin-bottom:15px;
+  color:#8b5e3c;
+  font-size:20px;
+}
+.contact-links{
+  display: flex;
+  justify-content: center; /* center horizontally */
+  gap: 40px; /* space between WhatsApp & Instagram */
+  margin-top: 20px;
+}
+
+.contact-links a{
+  text-decoration: none;
+  color: #5a432e; /* cream-brown theme */
+  font-weight: 600;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: 1px solid #5a432e;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.contact-links a:hover{
+  background: #5a432e;
+  color: #fdf5e6; /* cream color for text on hover */
+}
+
+/* ===== PORTFOLIO ===== */
+.portfolio{
+  padding:80px 50px;
+  text-align:center;
+}
+.portfolio .title{
+  font-size:36px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#8b5e3c,#c19a6b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.portfolio .subtitle{
+  color:#5a432e;
+  margin-bottom:40px;
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.portfolio-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  cursor:pointer;
+}
+.portfolio-card img{
+  width:100%;
+  display:block;
+  transition:0.4s;
+}
+.overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(62,44,35,0.8);
+  color:white;
+  padding:20px;
+  transform:translateY(100%);
+  transition:0.3s;
+}
+.portfolio-card:hover img{transform:scale(1.05);}
+.portfolio-card:hover .overlay{transform:translateY(0);}
+
+/* ===== CONTACT ===== */
+.contact{
+  padding:80px 50px;
+  text-align:center;
+}
+.contact h2{
+  font-size:36px;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#8b5e3c,#c19a6b);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.contact p{
+  color:#5a432e;
+  margin:10px 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+.contact a{
+  color:#8b5e3c;
+  transition:0.3s;
+}
+.contact a:hover{
+  color:#c19a6b;
+  text-decoration:underline;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:20px;
+  text-align:center;
+  border-top:1px solid rgba(62,44,35,0.1);
+  color:#5a432e;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{flex-direction:column;align-items:flex-start;}
+  nav div{margin-top:10px;}
+  .hero h1{font-size:36px;}
+  .services-grid,.portfolio-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating shapes -->
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+
+<!-- NAV -->
+<nav>
+<h2>Lakxani Graphix</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Hi, I’m Animesh Charnal</h1>
+<h2>Professional Graphic Designer</h2>
+<p>Creating clean, modern, and creative designs for your brand</p>
+<a href="#contact" class="btn">Hire Me</a>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+<h2 class="title">Our Premium Services</h2>
+<p class="subtitle">Professional designs that make your brand shine</p>
+<div class="services-grid">
+<div class="service-box"><div class="service-icon">💳</div><h3>Visiting Card Design</h3><p>Clean and memorable business cards to leave a lasting impression.</p></div>
+<div class="service-box"><div class="service-icon">📄</div><h3>Poster Design</h3><p>Eye-catching posters for promotions, events, and branding purposes.</p></div>
+<div class="service-box"><div class="service-icon">📱</div><h3>Social Media Posts</h3><p>High-quality Instagram and Facebook posts to boost engagement.</p></div>
+<div class="service-box"><div class="service-icon">🏷️</div><h3>Banner Design</h3><p>Dynamic and attractive banners for online and offline campaigns.</p></div>
+<div class="service-box"><div class="service-icon">💌</div><h3>Wedding / Save the Date</h3><p>Elegant invitations and memorable designs for weddings and events.</p></div>
+<div class="service-box"><div class="service-icon">🍽️</div><h3>Menu Design</h3><p>Stylish and readable menus for restaurants and cafes.</p></div>
+<div class="service-box"><div class="service-icon">🎬</div><h3>Thumbnail Design</h3><p>Captivating thumbnails for YouTube, social media, or presentations.</p></div>
+<div class="service-box"><div class="service-icon">🖌️</div><h3>Custom Designs</h3><p>Unique designs tailored specifically for your brand and style.</p></div>
+<div class="service-box"><div class="service-icon">🖼️</div><h3>Image Editing</h3><p>Professional photo editing, retouching, and optimization.</p></div>
+<div class="service-box"><div class="service-icon">📃</div><h3>CV / Resume Design</h3><p>Modern resumes that help you stand out professionally.</p></div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="portfolio">
+<h2 class="title">Selected Work</h2>
+<p class="subtitle">A showcase of my recent design projects</p>
+<div class="portfolio-grid">
+<div class="portfolio-card">
+<img src="images/1.png" alt="Wedding Card">
+<div class="overlay"><h3>Poster Design</h3><p>Creative promotional design</p></div>
+</div>
+<div class="portfolio-card">
+<img src="images/2.png" alt="Wedding Card">
+<div class="overlay"><h3>Social Media Post</h3><p>Instagram branding design</p></div>
+</div>
+<div class="portfolio-card">
+<img src="images/3.png" alt="Wedding Card">
+<div class="overlay"><h3>Banner Design</h3><p>Marketing banner</p></div>
+</div>
+<div class="portfolio-card">
+<img src="images/4.png" alt="Wedding Card">
+<div class="overlay"><h3>Wedding Card</h3><p>Elegant invitation design</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-links">
+    <a href="https://wa.me/+917726941159" target="_blank">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+    <a href="https://www.instagram.com/lakxani_graphix" target="_blank">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  </div>
+
+
+
+  
+
+  
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Lakxani Graphix | Designed by Animesh Charnal</p>
+</footer>
+
+</body>
+</html>
